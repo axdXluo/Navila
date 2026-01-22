@@ -100,7 +100,24 @@ NaVILA-Dataset
 
 
 ### Training
-The pretrain model to start from is provided in [a8cheng/navila-siglip-llama3-8b-v1.5-pretrain](https://huggingface.co/a8cheng/navila-siglip-llama3-8b-v1.5-pretrain). Please modify the data paths in `llava/data/datasets_mixture.py` and use the script in `scripts/train/sft_8frames.sh` to lanuch the training. 
+
+#### Supervised Fine-tuning (SFT)
+The pretrain model to start from is provided in [a8cheng/navila-siglip-llama3-8b-v1.5-pretrain](https://huggingface.co/a8cheng/navila-siglip-llama3-8b-v1.5-pretrain). Please modify the data paths in `llava/data/datasets_mixture.py` and use the script in `scripts/train/sft_8frames.sh` to lanuch the training.
+
+#### Reinforcement Learning Post-Training
+After SFT training, you can further improve the model with reinforcement learning. We provide two RL approaches:
+
+1. **PPO (Proximal Policy Optimization)**: For interactive training with environment feedback
+```bash
+bash scripts/train/rl_ppo_8frames.sh
+```
+
+2. **DPO (Direct Preference Optimization)**: For training with preference data (successful/failed trajectory pairs)
+```bash
+bash scripts/train/dpo_8frames.sh
+```
+
+For detailed instructions, see [docs/RL_TRAINING.md](docs/RL_TRAINING.md). 
 
 
 ## 📊 Evaluation
