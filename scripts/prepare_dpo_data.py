@@ -115,7 +115,8 @@ def create_dpo_dataset(trajectories: List[Dict], output_path: str):
     for instruction, trajs in grouped.items():
         # Separate successful and failed trajectories
         successful = [t for t in trajs if t.get('success', False)]
-        failed = [t for t in trajs if not t.get('success', True)]
+        # Failed trajectories are those explicitly marked as failed
+        failed = [t for t in trajs if t.get('success') is False]
         
         # Create preference pairs
         if successful and failed:

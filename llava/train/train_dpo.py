@@ -169,14 +169,14 @@ class NavigationDPODataset(Dataset):
                 image_path = image_file
             images = [process_image(image_path, self.data_args)]
         elif "video" in sample:
-            video_file = sample["video"]
-            if self.image_folder:
-                video_path = os.path.join(self.image_folder, video_file)
-            else:
-                video_path = video_file
-            # Process video frames
-            # This should be implemented based on your video processing pipeline
-            images = []  # Placeholder
+            # Video processing not yet implemented in this example
+            # In production, use the video processing from llava.data.dataset
+            # For now, raise an error to make the limitation explicit
+            raise NotImplementedError(
+                "Video processing for DPO training is not yet implemented. "
+                "Please extract video frames to images first, or implement "
+                "video frame extraction using the llava.data.dataset video processing pipeline."
+            )
         
         return {
             "prompt": sample["prompt"],
@@ -272,9 +272,9 @@ def train():
         train_dataset = data_module["train_dataset"]
     
     # Prepare data collator
-    from llava.train.train import DPODataCollatorWithImages
+    from llava.train.train import DPODataCollator
     
-    data_collator = DPODataCollatorWithImages(
+    data_collator = DPODataCollator(
         tokenizer=tokenizer,
         pad_token_id=tokenizer.pad_token_id,
         label_pad_token_id=IGNORE_INDEX,

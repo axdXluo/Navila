@@ -183,19 +183,42 @@ def compute_navigation_metrics(
     """
     Compute navigation metrics from model outputs.
     
-    This is a placeholder function that should be adapted based on
-    your specific navigation environment and evaluation protocol.
-    """
-    # This should be implemented based on your navigation environment
-    # For now, return dummy metrics
-    batch_size = len(ground_truth.get("success", [True]))
+    IMPORTANT: This is a placeholder function that MUST be implemented based on
+    your specific navigation environment and evaluation protocol before training.
     
-    return {
-        "success": [True] * batch_size,  # Placeholder
-        "distance_to_goal": [0.1] * batch_size,  # Placeholder
-        "initial_distance": [1.0] * batch_size,  # Placeholder
-        "num_actions": [15] * batch_size,  # Placeholder
-    }
+    The function should:
+    1. Execute navigation actions in the environment
+    2. Compute success based on goal distance threshold
+    3. Track distance improvement
+    4. Count actions taken
+    
+    Example implementation for VLN-CE:
+        from habitat_sim import Simulator
+        
+        success = []
+        distances = []
+        for output, gt in zip(model_outputs, ground_truth):
+            # Execute actions in simulator
+            final_pos = execute_actions(output.actions)
+            goal_pos = gt['goal_position']
+            
+            # Compute metrics
+            dist = compute_distance(final_pos, goal_pos)
+            success.append(dist < threshold)
+            distances.append(dist)
+        
+        return {
+            'success': success,
+            'distance_to_goal': distances,
+            ...
+        }
+    """
+    raise NotImplementedError(
+        "compute_navigation_metrics must be implemented for your specific navigation "
+        "environment before training. This function should execute model actions in "
+        "the environment and return actual navigation metrics. "
+        "See function docstring for implementation guidance."
+    )
 
 
 def train():
